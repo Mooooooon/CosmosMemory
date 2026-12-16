@@ -3,6 +3,7 @@ import { validateInplace } from '@/util/zod';
 import { saveSettingsDebounced } from '@sillytavern/script';
 import { extension_settings } from '@sillytavern/scripts/extensions';
 
+<<<<<<< HEAD
 function loadSettings(): Settings {
   try {
     return validateInplace(Settings, _.get(extension_settings, setting_field));
@@ -45,6 +46,10 @@ export const useSettingsStore = defineStore('settings', () => {
     },
     { immediate: true, flush: 'sync' },
   );
+=======
+export const useSettingsStore = defineStore('settings', () => {
+  const settings = ref(validateInplace(Settings, _.get(extension_settings, setting_field)));
+>>>>>>> d433ab497091e253aa33035e0b3fc6c295a1fa05
 
   watch(
     settings,
@@ -56,7 +61,10 @@ export const useSettingsStore = defineStore('settings', () => {
   );
   return {
     settings,
+<<<<<<< HEAD
     getRunSignal: () => run_controller.signal,
     getMemoryGenerationSignal: () => memory_generation_controller.signal,
+=======
+>>>>>>> d433ab497091e253aa33035e0b3fc6c295a1fa05
   };
 });
